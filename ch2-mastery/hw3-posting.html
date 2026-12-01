@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="ACCT 251 Chapter 2 homework 3 of 4: Posting to the general ledger.">
+<title>Posting to the general ledger: Waynesville Woodworks | ACCT 251</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hw251.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<section class="print-only print-summary">
+  <h2>ACCT 251 &middot; Chapter 2 Homework 3 of 4 &mdash; Waynesville Woodworks</h2>
+  <p id="pName">Name:</p>
+  <p id="pId">Student ID:</p>
+  <p id="pCode">Data set code:</p>
+  <p class="pscore" id="pScore">Score:</p>
+  <p id="pBreak"></p>
+  <p id="pDate"></p>
+</section>
+
+<header class="hero">
+  <div class="hero-inner">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Chapter 2 mastery path</a></li>
+        <li>ACCT 251</li>
+        <li><span aria-current="page">Homework 3 of 4</span></li>
+      </ol>
+    </nav>
+    <p class="pill">Homework &middot; Ch. 2 &middot; 25 points</p>
+    <h1>Posting to the general ledger</h1>
+    <p class="subtitle">Post Waynesville Woodworks’ June journal entries to the T-accounts and find each ending balance.</p>
+    <div class="goals"><p class="goals-title">In this homework:</p><ul><li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Post journal entries, including a compound entry, to the right accounts and sides.</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Compute each account’s ending balance and identify its side.</span></li></ul></div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path class="r1" d="M0,150 L110,96 L190,128 L320,52 L430,120 L540,78 L660,138 L790,60 L900,118 L1030,70 L1150,126 L1290,58 L1440,110 L1440,220 L0,220 Z"/>
+    <path class="r2" d="M0,176 L140,122 L250,158 L390,96 L520,152 L640,112 L770,168 L910,104 L1040,150 L1180,100 L1320,152 L1440,128 L1440,220 L0,220 Z"/>
+    <polyline class="crest" points="0,176 140,122 250,158 390,96 520,152 640,112 770,168 910,104 1040,150 1180,100 1320,152 1440,128"/>
+    <path class="r3" d="M0,204 L170,164 L300,190 L470,148 L610,188 L780,156 L930,192 L1100,152 L1250,190 L1440,166 L1440,220 L0,220 Z"/>
+  </svg>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">On this page</p>
+    <ul>
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#given">Given information</a></li>
+      <li><a href="#step1">Step 1: Post the journal to the T-accounts</a></li><li><a href="#step2">Step 2: Ending balances</a></li>
+      <li><a href="#submit">Submit</a></li>
+    </ul>
+  </nav>
+
+  <main class="content" id="main-content" tabindex="-1">
+
+    <section class="block screen-only" id="start" aria-labelledby="h-start">
+      <div class="card">
+        <h2 id="h-start">Start here</h2>
+        <div class="formgrid">
+          <div class="fld">
+            <label for="studentName">Your name</label>
+            <input type="text" id="studentName" autocomplete="name">
+            <span class="help">First and last name, printed at the top of your PDF.</span>
+          </div>
+          <div class="fld">
+            <label for="studentId">Student ID (920 number)</label>
+            <input type="text" id="studentId" inputmode="numeric" autocomplete="off" aria-describedby="idHelp">
+            <span class="help" id="idHelp">Example: 920123456. Your ID creates your personal data set.</span>
+          </div>
+        </div>
+        <div class="btnrow screen-only">
+          <button type="button" class="btn" id="genBtn">Generate my version</button>
+          <p class="codebox" style="margin:0;">Data set code: <span class="codeval" id="codeDisplay"></span></p>
+          <p class="sr-only" role="status" id="genStatus"></p>
+        </div>
+        <p id="idWarn" class="feedback" role="alert"></p>
+      </div>
+
+      <aside class="callout key screen-only" role="note">
+        <span class="callout-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"/></svg></span>
+        <div>
+          <p class="callout-title">Before you begin</p>
+          <p>Your Student ID always produces the same numbers, so you can close this page and return later on the same device by entering your ID again. Your instructor uses the data set code to regenerate your exact numbers.</p>
+          <p>Type dollar amounts as whole dollars. Commas are added for you as you type, so you do not need to type them. Choose accounts from the lists.</p>
+          <p>Each step has a <strong>Check my work</strong> button, and you get <strong>3 checks per step</strong>. A check marks every answer with a check mark (&#10003;) or an X (&#10007;) and the words &ldquo;Correct&rdquo; or &ldquo;Incorrect&rdquo;. A step locks after its third check or a perfect check, and your score for the step comes from your most recent check.</p>
+        </div>
+      </aside>
+
+      <div class="card scorecard" aria-labelledby="h-score">
+        <h2 id="h-score">Your score</h2>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <p class="big" id="overallScore">Generate your version to begin</p>
+          <ul class="stepscores" role="list"><li><strong>Step 1: Post the journal to the T-accounts</strong><span id="bd1">Not checked yet</span></li><li><strong>Step 2: Ending balances</strong><span id="bd2">Not checked yet</span></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="given" aria-labelledby="h-given">
+      <div class="card">
+        <h2 id="h-given">Waynesville Woodworks</h2>
+        <p>Waynesville Woodworks builds custom furniture. The May 31 post-closing trial balance and the June general journal are shown below. Beginning balances are already in the T-accounts, so enter only the amounts you post from the journal.</p>
+        <h3>Chart of accounts</h3>
+        <ul class="coa" id="chartList"></ul>
+      </div>
+      <div class="card" id="givenBox"><p class="hint-gen">Your numbers appear here after you generate your version.</p></div>
+    </section>
+
+    <section class="block" id="step1" aria-labelledby="h-step1">
+      <div class="card stepcard">
+        <div class="stephead"><span class="stepnum" aria-hidden="true">1</span><h2 id="h-step1"><span class="sr-only">Step 1: </span>Post the journal to the T-accounts</h2></div>
+        <p>Enter each amount from the journal on the correct side of the correct T-account. Accounts appear in the order the postings occur, top to bottom.</p>
+        <div id="stepBody1"></div>
+        <div class="checkbar">
+          <button class="btn" id="check1" type="button" disabled>Check my work: Step 1</button>
+          <p class="summary" id="score1" role="status"></p>
+          <p class="attempts" id="att1"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step2" aria-labelledby="h-step2">
+      <div class="card stepcard">
+        <div class="stephead"><span class="stepnum" aria-hidden="true">2</span><h2 id="h-step2"><span class="sr-only">Step 2: </span>Ending balances</h2></div>
+        <p>Enter each account’s June 30 balance and choose the side where the balance belongs.</p>
+        <div id="stepBody2"></div>
+        <div class="checkbar">
+          <button class="btn" id="check2" type="button" disabled>Check my work: Step 2</button>
+          <p class="summary" id="score2" role="status"></p>
+          <p class="attempts" id="att2"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block screen-only" id="submit" aria-labelledby="h-submit">
+      <div class="card">
+        <h2 id="h-submit">Ready to submit?</h2>
+        <p>Selecting <strong>Print / Save as PDF</strong> puts your name, Student ID, data set code, and your step scores at the top of the first page. Your scores come from your most recent check on each step, so check every step first. Choose &ldquo;Save as PDF&rdquo; as the printer, then upload the PDF to the Canvas homework assignment.</p>
+        <p id="nameWarn" class="feedback" role="alert"></p>
+        <div class="btnrow">
+          <button class="btn" id="printBtn" type="button">Print / Save as PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="checkLive" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+</div>
+
+<footer>
+  <p>Waynesville Woodworks &middot; Chapter 2 Homework 3 of 4 &middot; ACCT 251 &middot; Western Carolina University</p>
+</footer>
+
+<script src="assets/hw251.js"></script>
+<script src="assets/hwlib.js"></script>
+<script src="assets/hw3.js"></script>
+</body>
+</html>
