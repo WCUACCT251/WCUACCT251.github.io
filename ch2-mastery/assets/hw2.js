@@ -51,10 +51,10 @@
     D.order.forEach(function (n, i) { var t = L.typeOf(ACCTS, n); r.push(H.chk.sel('c' + i + '_t', L.TYPE_LABEL[t]), H.chk.sel('c' + i + '_s', L.normal(t))); });
     return H.tally(r);
   }
-  function step2(D) { return D.basic.map(function (t, i) { return L.jeBlock('b' + i, t.date, t.text, ACCTS); }).join(''); }
-  function check2(D) { var r = []; D.basic.forEach(function (t, i) { r = r.concat(L.checkJe('b' + i, t.dr, t.cr, t.amt)); }); return H.tally(r); }
-  function step3(D) { return D.comp.map(function (t, i) { return L.compoundBlock('m' + i, t.label, t.text, ACCTS, t.lines); }).join(''); }
-  function check3(D) { var r = []; D.comp.forEach(function (t, i) { r = r.concat(L.checkCompound('m' + i, t.lines)); }); return H.tally(r); }
+  function step2(D) { return D.basic.map(function (t, i) { return L.withAnalysis(L.jeBlock('b' + i, t.date, t.text, ACCTS), 'b' + i, t.date); }).join(''); }
+  function check2(D) { var r = []; D.basic.forEach(function (t, i) { r = r.concat(L.checkJe('b' + i, t.dr, t.cr, t.amt), L.checkAnalysis('b' + i, ACCTS, [{ a: t.dr, s: 'Dr', amt: t.amt }, { a: t.cr, s: 'Cr', amt: t.amt }])); }); return H.tally(r); }
+  function step3(D) { return D.comp.map(function (t, i) { return L.withAnalysis(L.compoundBlock('m' + i, t.label, t.text, ACCTS, t.lines), 'm' + i, t.label); }).join(''); }
+  function check3(D) { var r = []; D.comp.forEach(function (t, i) { r = r.concat(L.checkCompound('m' + i, t.lines), L.checkAnalysis('m' + i, ACCTS, t.lines)); }); return H.tally(r); }
 
   HW.start({ page: 'hw2', compute: compute, renderGiven: renderGiven, steps: [
     { n: 1, pts: 5, short: 'Types and normal balances', render: step1, check: check1 },

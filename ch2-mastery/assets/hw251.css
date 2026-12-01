@@ -513,7 +513,10 @@ input:focus-visible, select:focus-visible{ outline:3px solid var(--focus); outli
 
 /* ---- Chapter 2 mastery homework additions ---- */
 input.money{ font-variant-numeric:tabular-nums; text-align:right; }
-.eff{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.eff{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+.eff .effcell{ grid-column:span 2; }
+.eff .effcell.wide2{ grid-column:span 2; }
+.eff .effcell.wide3{ grid-column:span 4; }
 .effcell label{ display:block; font-size:13px; font-weight:700; color:var(--muted); margin:0 0 4px; }
 .qrow label{ display:block; font-size:14px; font-weight:700; color:var(--muted); margin:0 0 4px; }
 .qrow{ max-width:320px; }
@@ -527,5 +530,25 @@ table.tb.classify td{ min-width:170px; }
 .given-inline{ margin:0 0 18px; }
 input:disabled, select:disabled{ opacity:1; background:var(--bg); cursor:not-allowed; }
 .attempts{ font-size:15px; margin:0; color:var(--muted); font-weight:600; }
-@media (max-width:640px){ .eff{ grid-template-columns:minmax(0,1fr); } table.tb.classify td{ min-width:0; } }
+@media (max-width:640px){ .eff{ grid-template-columns:minmax(0,1fr); } .eff .effcell, .eff .effcell.wide2, .eff .effcell.wide3{ grid-column:auto; } table.tb.classify td{ min-width:0; } }
 @media print{ .hint-gen{ display:none; } }
+
+.eff.analysis{ margin-top:14px; padding-top:10px; border-top:1px dashed #BFB5CC; }
+.eff.analysis .effhead{ grid-column:1 / -1; font-weight:700; color:#592C88; }
+
+table.an{ width:100%; border-collapse:collapse; table-layout:fixed; margin:6px 0 10px; background:#F6F0FA; }
+table.an th{ background:#592C88; color:#fff; font-size:13px; font-weight:700; text-align:left; padding:6px 8px; }
+table.an td{ padding:6px 8px; vertical-align:middle; border:1px solid #D6CFE0; }
+table.an select{ width:100%; }
+@media (max-width:640px){
+  table.an, table.an tbody, table.an tr, table.an td{ display:block; width:100%; }
+  table.an thead{ display:none; }
+  table.an td{ border:0; padding:4px 8px; }
+  table.an td::before{ content:attr(data-label); display:block; font-size:12.5px; font-weight:700; color:#592C88; margin:0 0 3px; }
+}
+table.an .fwrap{ display:flex; width:100%; }
+table.an select{ font-size:13.5px; padding:6px 6px; min-height:38px; }
+table.an th:nth-child(5){ width:24%; } table.an th:nth-child(-n+4){ width:19%; }
+table.an td{ padding:6px 4px; } table.an .fwrap{ gap:2px; } table.an select{ font-size:13px; padding:6px 2px 6px 6px; }
+table.an th:nth-child(5){ width:30%; } table.an th:nth-child(-n+4){ width:17.5%; } table.an select{ font-size:12.5px; }
+table.an th:nth-child(5){ width:25%; } table.an th:nth-child(-n+4){ width:18.75%; } table.an select{ font-size:12px; padding:6px 0 6px 4px; }

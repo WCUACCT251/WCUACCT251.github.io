@@ -160,9 +160,8 @@
     const $id = i => D.getElementById(i);
     const msg = $id('hmsg');
     function check() { const r = gradeIn(D.querySelector('main'), true); msg.textContent = r.c === r.t ? `All ${r.t} blanks and answers are correct.` : `${r.c} of ${r.t} blanks and answers correct. Fix any marked ✗ and check again.`; msg.focus(); }
-    function reveal() { D.querySelectorAll('main [data-ans]').forEach(f => { if (f.tagName === 'SELECT' || f.tagName === 'INPUT') { setCorrect(f); f.classList.add('revealed'); f.classList.remove('correct', 'wrong'); const m = markEl(f); if (m) { m.textContent = ''; } } }); msg.textContent = 'Answers are filled in (shown with a purple border). Use Clear to start over.'; msg.focus(); }
     function clear() { D.querySelectorAll('main [data-ans]').forEach(f => { f.value = ''; }); clearMarks(D.querySelector('main')); msg.textContent = 'All answers cleared.'; msg.focus(); }
-    $id('hcheck').addEventListener('click', check); $id('hreveal').addEventListener('click', reveal); $id('hclear').addEventListener('click', clear); $id('hprint').addEventListener('click', () => window.print());
+    $id('hcheck').addEventListener('click', check); $id('hclear').addEventListener('click', clear); $id('hprint').addEventListener('click', () => window.print());
   };
 
   /* ---------- multiple-choice quiz (review / practice) ---------- */

@@ -8,6 +8,15 @@
   ];
   function T(date, text, dr, cr, amt) { return { date: date, text: text, lines: [{ a: dr, s: 'Dr', amt: amt }, { a: cr, s: 'Cr', amt: amt }] }; }
   var EFF = ['Increase', 'Decrease', 'No change'];
+  var CF = ['Operating inflow', 'Operating outflow', 'Investing inflow', 'Investing outflow', 'Financing inflow', 'Financing outflow', 'No cash effect'];
+  function niEff(t) { var v = 0; t.lines.forEach(function (l) { var tp = L.typeOf(ACCTS, l.a); if (tp === 'REV') v += (l.s === 'Cr' ? 1 : -1) * l.amt; if (tp === 'EXP') v += (l.s === 'Dr' ? -1 : 1) * l.amt; }); return v > 0 ? 'Increase' : v < 0 ? 'Decrease' : 'No change'; }
+  function cfClass(t) {
+    var cash = null, other = null;
+    t.lines.forEach(function (l) { if (l.a === 'Cash') cash = l; else other = l; });
+    if (!cash) return 'No cash effect';
+    var tp = L.typeOf(ACCTS, other.a), kind = (tp === 'CS' || tp === 'DIV') ? 'Financing' : (other.a === 'Equipment' ? 'Investing' : 'Operating');
+    return kind + (cash.s === 'Dr' ? ' inflow' : ' outflow');
+  }
 
   function compute(R, Y) {
     var b = {};
@@ -50,14 +59,16 @@
       var p = 'e' + i, lab = t.date;
       var f = function (k, name) { return '<div class="effcell"><label for="' + p + k + '">' + name + '<span class="sr-only">, ' + esc(lab) + '</span></label>' + H.select(p + k, lab + ' effect on ' + name.toLowerCase(), EFF, 'Select effect…') + '</div>'; };
       return '<div class="jeitem" role="group" aria-labelledby="' + p + '_h"><h3 id="' + p + '_h"><span class="dt">' + esc(lab) + '</span>' + esc(t.text) + '</h3>' +
-        '<div class="eff">' + f('_a', 'Assets') + f('_l', 'Liabilities') + f('_e', "Stockholders’ equity") + '</div></div>';
+        '<div class="eff">' + f('_a', 'Assets') + f('_l', 'Liabilities') + f('_e', "Stockholders’ equity") +
+        '<div class="effcell wide2"><label for="' + p + '_n">Net income<span class="sr-only">, ' + esc(lab) + '</span></label>' + H.select(p + '_n', lab + ' effect on net income', EFF, 'Select effect…') + '</div>' +
+        '<div class="effcell wide3"><label for="' + p + '_c">Cash flow classification<span class="sr-only">, ' + esc(lab) + '</span></label>' + H.select(p + '_c', lab + ' cash flow classification', CF, 'Select classification…') + '</div></div></div>';
     }).join('');
   }
   function check1(D) {
     var r = [];
     D.txns.forEach(function (t, i) {
       var e = L.txnEffect(ACCTS, t.lines), p = 'e' + i;
-      r.push(H.chk.sel(p + '_a', e[0]), H.chk.sel(p + '_l', e[1]), H.chk.sel(p + '_e', e[2]));
+      r.push(H.chk.sel(p + '_a', e[0]), H.chk.sel(p + '_l', e[1]), H.chk.sel(p + '_e', e[2]), H.chk.sel(p + '_n', niEff(t)), H.chk.sel(p + '_c', cfClass(t)));
     });
     return H.tally(r);
   }

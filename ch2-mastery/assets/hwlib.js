@@ -47,6 +47,37 @@ window.HL = (function () {
       '<tr><td class="acct cr" data-label="Credit account">' + H.select(p + '_cr_acct', label + ' credit account', ao, 'Select account…') + '</td>' +
       '<td class="empty"></td><td class="amt" data-label="Credit">' + H.money(p + '_cr_amt', label + ' credit amount') + '</td></tr></tbody></table></div>';
   }
+
+  /* analysis of an entry: effect on assets, liabilities, equity, net income, and cash flow */
+  var EFFV = ['Increase', 'Decrease', 'No change'];
+  var CFV = ['Operating inflow', 'Operating outflow', 'Investing inflow', 'Investing outflow', 'Financing inflow', 'Financing outflow', 'No cash effect'];
+  function analysisExpected(accts, lines) {
+    var eq = txnEffect(accts, lines), ni = 0, cash = null, other = null;
+    lines.forEach(function (l) {
+      var t = typeOf(accts, l.a);
+      if (t === 'REV') ni += (l.s === 'Cr' ? 1 : -1) * l.amt;
+      if (t === 'EXP') ni += (l.s === 'Dr' ? -1 : 1) * l.amt;
+      if (l.a === 'Cash') cash = l; else if (!other) other = l;
+    });
+    var nis = ni > 0 ? 'Increase' : ni < 0 ? 'Decrease' : 'No change', cf = 'No cash effect';
+    if (cash) {
+      var ot = typeOf(accts, other.a);
+      var kind = (ot === 'CS' || ot === 'DIV' || ot === 'RE' || other.a === 'Notes Payable') ? 'Financing' : (other.a === 'Equipment' ? 'Investing' : 'Operating');
+      cf = kind + (cash.s === 'Dr' ? ' inflow' : ' outflow');
+    }
+    return [eq[0], eq[1], eq[2], nis, cf];
+  }
+  function analysisBlock(p, label) {
+    var cols = [['_xa', 'Assets', EFFV, 'Select'], ['_xl', 'Liabilities', EFFV, 'Select'], ['_xe', 'Equity', EFFV, 'Select'], ['_xn', 'Net income', EFFV, 'Select'], ['_xc', 'Cash flow', CFV, 'Select']];
+    return '<table class="an"><caption class="sr-only">Analysis of ' + esc(label) + ' entry</caption><thead><tr>' +
+      cols.map(function (c) { return '<th scope="col">' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody><tr>' +
+      cols.map(function (c) { return '<td data-label="' + c[1] + '">' + H.select(p + c[0], label + ' ' + c[1].toLowerCase(), c[2], c[3]) + '</td>'; }).join('') + '</tr></tbody></table>';
+  }
+  function withAnalysis(html, p, label) { return html.replace('</h3>', '</h3>' + analysisBlock(p, label)); }
+  function checkAnalysis(p, accts, lines) {
+    var e = analysisExpected(accts, lines);
+    return [H.chk.sel(p + '_xa', e[0]), H.chk.sel(p + '_xl', e[1]), H.chk.sel(p + '_xe', e[2]), H.chk.sel(p + '_xn', e[3]), H.chk.sel(p + '_xc', e[4])];
+  }
   function checkJe(p, dr, cr, amt) {
     return [H.chk.sel(p + '_dr_acct', dr), H.chk.amt(p + '_dr_amt', amt), H.chk.sel(p + '_cr_acct', cr), H.chk.amt(p + '_cr_amt', amt)];
   }
@@ -119,6 +150,6 @@ window.HL = (function () {
   }
   function sumOf(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
   return { TYPE_LABEL: TYPE_LABEL, normal: normal, typeOf: typeOf, txnEffect: txnEffect, balances: balances, sideOf: sideOf, chartList: chartList, opts: opts,
-    jeBlock: jeBlock, checkJe: checkJe, compoundBlock: compoundBlock, checkCompound: checkCompound, journalTable: journalTable, tbTable: tbTable, beginRows: beginRows,
+    jeBlock: jeBlock, withAnalysis: withAnalysis, checkAnalysis: checkAnalysis, analysisExpected: analysisExpected, checkJe: checkJe, compoundBlock: compoundBlock, checkCompound: checkCompound, journalTable: journalTable, tbTable: tbTable, beginRows: beginRows,
     tAccount: tAccount, amtTable: amtTable, dateStr: dateStr, sum: sumOf, DEBIT_NORMAL: DEBIT_NORMAL };
 })();
